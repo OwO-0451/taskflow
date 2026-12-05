@@ -7,3 +7,5 @@ __pycache__/
 *.sqlite 
 *.db
 instance/
+.postman/
+postman/
