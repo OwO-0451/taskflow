@@ -64,12 +64,14 @@ def get_tasks():
     tasks = Task.query.order_by(Task.id).all()
     return jsonify([task_to_dict(task) for task in tasks])
 
+
 @app.get("/tasks/<int:task_id>")
 def get_task(task_id):
     task = db.session.get(Task, task_id)
     if task is None:
         return error("task not found", 404)
     return jsonify(task_to_dict(task))
+
 
 @app.post("/tasks")
 def create_task():
@@ -92,6 +94,7 @@ def create_task():
     db.session.add(task)
     db.session.commit()
     return jsonify(task_to_dict(task)), 201
+
 
 @app.put("/tasks/<int:task_id>")
 def update_task(task_id):
@@ -121,6 +124,7 @@ def update_task(task_id):
     db.session.commit()
     return jsonify(task_to_dict(task))
 
+
 @app.delete("/tasks/<int:task_id>")
 def delete_task(task_id):
     task = db.session.get(Task, task_id)
@@ -130,6 +134,7 @@ def delete_task(task_id):
     db.session.delete(task)
     db.session.commit()
     return "", 204
+
 
 @app.post("/projects")
 def create_project():
@@ -142,12 +147,14 @@ def create_project():
     db.session.commit()
     return jsonify({"id": project.id, "name": project.name}), 201
 
+
 @app.get("/projects/<int:project_id>/tasks")
 def project_tasks(project_id):
     project = db.session.get(Project, project_id)
     if project is None:
         return error("project not found", 404)
     return jsonify([task_to_dict(task) for task in project.tasks])
+
 
 @app.post("/tasks/<int:task_id>/comments")
 def add_comment(task_id):
@@ -162,6 +169,7 @@ def add_comment(task_id):
     db.session.add(comment)
     db.session.commit()
     return jsonify({"id": comment.id, "text": comment.text}), 201
+
 
 @app.get("/tasks/<int:task_id>/comments")
 def get_comments(task_id):
