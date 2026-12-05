@@ -2,6 +2,7 @@
 from pathlib import Path
 from flask import Flask, jsonify, request
 from models import Project, Task, Comment, db
+from auth import auth_bp, bcrypt
 
 app = Flask(__name__)
 
@@ -13,6 +14,8 @@ app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{db_path}"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db.init_app(app)
+bcrypt.init_app(app)
+app.register_blueprint(auth_bp)
 
 ALLOWED_STATUSES = {"open", "in_progress", "done"}
 
